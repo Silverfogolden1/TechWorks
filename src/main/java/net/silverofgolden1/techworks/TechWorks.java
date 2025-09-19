@@ -16,6 +16,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.silverofgolden1.techworks.item.ModCreativeModTabs;
 import net.silverofgolden1.techworks.item.ModItems;
 import org.slf4j.Logger;
 
@@ -34,7 +35,11 @@ public class TechWorks
         IEventBus modEventBus = context.getModEventBus();
         modEventBus.addListener(this::commonSetup);
 
+        ModCreativeModTabs.register(modEventBus);
+
         ModItems.register(modEventBus);
+
+
 
         MinecraftForge.EVENT_BUS.register(this);
 
